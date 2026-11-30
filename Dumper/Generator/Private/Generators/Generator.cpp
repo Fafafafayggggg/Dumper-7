@@ -26,7 +26,13 @@ inline void InitSettings()
 void Generator::InitEngineCore()
 {
 	/* manual override */
-ObjectArray::Init(0xA554AC0, 0x10000, 1);
+ObjectArray::Init(0xA554AC0, 0x10000, FChunkedFixedUObjectArrayLayout{
+    .ObjectsOffset = 0x00,
+    .MaxElementsOffset = 0x0C,
+    .NumElementsOffset = 0x08,
+    .MaxChunksOffset = 0x14,
+    .NumChunksOffset = 0x10,
+});
 	//FName::Init(/*bForceGNames = false*/);
 	//FName::Init(/*AppendString, FName::EOffsetOverrideType::AppendString*/);
 	//FName::Init(/*ToString, FName::EOffsetOverrideType::ToString*/);
