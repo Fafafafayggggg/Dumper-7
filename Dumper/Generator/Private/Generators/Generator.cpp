@@ -26,7 +26,7 @@ inline void InitSettings()
 void Generator::InitEngineCore()
 {
 	/* manual override */
-ObjectArray::Init(0xA554AC0, 0x10000); // GObjects RVA из Ghidra, chunked layout
+ObjectArray::Init(0xA554AC0, 0x10000, Off::InSDK::ObjArray::ELayout::UE5_8_Dev);
 
 	//FName::Init(/*bForceGNames = false*/);
 	//FName::Init(/*AppendString, FName::EOffsetOverrideType::AppendString*/);
