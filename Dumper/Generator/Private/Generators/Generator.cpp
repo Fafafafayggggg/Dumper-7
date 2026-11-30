@@ -26,8 +26,7 @@ inline void InitSettings()
 void Generator::InitEngineCore()
 {
 	/* manual override */
-	//ObjectArray::Init(/*GObjects*/, /*Layout = Default*/); // FFixedUObjectArray (UEVersion < UE4.21)
-	//ObjectArray::Init(/*GObjects*/, /*ChunkSize*/, /*Layout = Default*/); // FChunkedFixedUObjectArray (UEVersion >= UE4.21)
+ObjectArray::Init(0xA554AC0, 0x10000); // GObjects RVA из Ghidra, chunked layout
 
 	//FName::Init(/*bForceGNames = false*/);
 	//FName::Init(/*AppendString, FName::EOffsetOverrideType::AppendString*/);
