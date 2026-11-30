@@ -1,6 +1,7 @@
 #include <vector>
 #include <array>
 #include <cstdio>
+#include <fstream>
 #include <unordered_set>
 
 #include "Unreal/ObjectArray.h"
@@ -1507,9 +1508,13 @@ std::string CppGenerator::GetFunctionSignature(StructWrapper Func)
 std::unordered_map<std::string, UEProperty> CppGenerator::GetUnknownProperties()
 {
 	std::unordered_map<std::string, UEProperty> PropertiesWithNames;
+	std::ofstream traceLog("C:\\Dumper-7\\trace.log", std::ios::app);
 
 	for (UEObject Obj : ObjectArray())
 	{
+		traceLog << "Processing: " << Obj.GetFullName() << "\n";
+		traceLog.flush();
+
 		if (!Obj.IsA(EClassCastFlags::Struct))
 			continue;
 
@@ -1932,8 +1937,9 @@ void CppGenerator::WriteFileEnd(StreamType& File, EFileType Type)
 void CppGenerator::Generate()
 {
 	std::ofstream traceLog("C:\\Dumper-7\\trace.log", std::ios::app);
-    traceLog << "=== CppGenerator Started ===\n";
-    traceLog.flush();
+	traceLog << "=== CppGenerator Started ===\n";
+	traceLog.flush();
+	traceLog.close();
 	// Generate SDK.hpp with sorted packages
 	StreamType SdkHpp(MainFolder / "SDK.hpp");
 	GenerateSDKHeader(SdkHpp);
