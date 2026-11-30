@@ -26,8 +26,7 @@ inline void InitSettings()
 void Generator::InitEngineCore()
 {
 	/* manual override */
-ObjectArray::Init(0xA554AC0, 0x10000, Off::InSDK::ObjArray::ELayout::UE5_8_Dev);
-
+ObjectArray::Init(0xA554AC0, 0x10000, 1);
 	//FName::Init(/*bForceGNames = false*/);
 	//FName::Init(/*AppendString, FName::EOffsetOverrideType::AppendString*/);
 	//FName::Init(/*ToString, FName::EOffsetOverrideType::ToString*/);
