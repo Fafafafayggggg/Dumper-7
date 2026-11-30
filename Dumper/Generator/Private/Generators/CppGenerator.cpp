@@ -1931,6 +1931,9 @@ void CppGenerator::WriteFileEnd(StreamType& File, EFileType Type)
 
 void CppGenerator::Generate()
 {
+	std::ofstream traceLog("C:\\Dumper-7\\trace.log", std::ios::app);
+    traceLog << "=== CppGenerator Started ===\n";
+    traceLog.flush();
 	// Generate SDK.hpp with sorted packages
 	StreamType SdkHpp(MainFolder / "SDK.hpp");
 	GenerateSDKHeader(SdkHpp);
